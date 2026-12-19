@@ -1,0 +1,36 @@
+
+{% extends 'tasks/base.html' %}
+
+{% block title %}Create New Task{% endblock %}
+
+{% block content %}
+
+<h2>{{ page_title|default:"Create New Task" }}</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div>
+        <label for="{{ form.title.id_for_label }}">Task Title</label>
+        {{ form.title }}
+        {{ form.title.errors }}
+    </div>
+
+    <div>
+        <label for="{{ form.description.id_for_label }}">Description</label>
+        {{ form.description }}
+        {{ form.description.errors }}
+    </div>
+
+    <div>
+        <label for="{{ form.completed.id_for_label }}">Completed</label>
+        {{ form.completed }}
+        {{ form.completed.errors }}
+    </div>
+
+    <button type="submit">Save Task</button>
+
+    <a href="{% url 'tasks:task_list' %}">Cancel</a>
+</form>
+
+{% endblock %}

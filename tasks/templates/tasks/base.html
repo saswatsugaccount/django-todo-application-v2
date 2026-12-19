@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Todo Application{% endblock %}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f4f6f9;
+        }
+        header, main {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        a, button {
+            display: inline-block;
+            padding: 9px 14px;
+            margin: 4px;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        a { background: #e8eefc; color: #174ea6; }
+        button { background: #1769aa; color: white; border: none; }
+        input, textarea { padding: 10px; width: 95%; margin: 8px 0; }
+        .message { padding: 10px; background: #e2f5e9; }
+        .task { border-bottom: 1px solid #ddd; padding: 12px 0; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>My Todo Application</h1>
+        <a href="{% url 'tasks:task_list' %}">All Tasks</a>
+        <a href="{% url 'tasks:task_create' %}">Create Task</a>
+    </header>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
