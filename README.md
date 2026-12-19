@@ -61,8 +61,8 @@ django-todo-application/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd django-todo-application
+git clone https://github.com/saswatsugaccount/django-todo-application-v2.git
+cd django-todo-application-v2
 ```
 
 ### 2. Create and activate a virtual environment
@@ -82,9 +82,14 @@ pip install -r requirements.txt
 
 ### 4. Configure environment variables
 
-Set the required Django secret key and PostgreSQL database password as environment variables. Do not commit passwords or secret keys to the repository.
+Set the Django secret key and PostgreSQL database password as environment variables.
 
-For this project, configure `TODO_DB_PASSWORD` before starting Django.
+Windows PowerShell:
+
+```powershell
+$env:DJANGO_SECRET_KEY = python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+
+$env:TODO_DB_PASSWORD = Read-Host "Enter your PostgreSQL database password"
 
 ### 5. Configure PostgreSQL
 
@@ -126,6 +131,9 @@ The following application operations have been manually verified:
 - Task deletion
 - Empty-title validation
 - Cancellation of deletion
+- PostgreSQL record verification
+- Unique primary key verification
+- HTTP 404 response when accessing a deleted task
 - Django system check
 
 ## Author
